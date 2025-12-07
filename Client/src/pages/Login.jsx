@@ -1,14 +1,37 @@
 // src/pages/Login.jsx
-import LoginForm from '../components/LoginForm.jsx';
+import LoginForm from "../components/LoginForm.jsx";
 
-const Login = () => {
+export default function Login() {
   return (
-    <div className="login-page">
-      <h2>Connexion</h2>
+    <div style={styles.wrapper}>
+      <h1 style={styles.title}>Connexion</h1>
+
       <LoginForm />
-      <p>Pas de compte ? <a href="/register">S'inscrire</a></p>
+
+      <p style={styles.link}>
+        Pas de compte ? <a href="/register">Créer un compte</a>
+      </p>
     </div>
   );
-};
+}
 
-export default Login;
+const styles = {
+  wrapper: {
+    maxWidth: "400px",
+    margin: "40px auto",
+    padding: "20px",
+    background: "#fff",
+    borderRadius: "8px",
+    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+  },
+  title: {
+    marginBottom: "20px",
+    textAlign: "center",
+    fontSize: "24px",
+    fontWeight: "bold",
+  },
+  link: {
+    marginTop: "15px",
+    textAlign: "center",
+  },
+};
