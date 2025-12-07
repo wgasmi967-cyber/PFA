@@ -1,16 +1,26 @@
-import React from 'react';
+// src/components/Navbar.jsx
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
-function Navbar() {
+const Navbar = () => {
+  const { user, logout } = useAuth();
+
   return (
-    <nav style={{ height: '60px', background: '#34495e', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px' }}>
-      <h1>Mon Application Client</h1>
-      <div>
-        <Link to="/login" style={{ color: '#fff', marginRight: '15px' }}>Login</Link>
-        <Link to="/register" style={{ color: '#fff' }}>Register</Link>
-      </div>
+    <nav>
+      <Link to="/">Accueil</Link>
+      {user ? (
+        <>
+          <span>Bonjour, {user.email}</span>
+          <button onClick={logout}>Déconnexion</button>
+        </>
+      ) : (
+        <>
+          <Link to="/login">Connexion</Link>
+          <Link to="/register">Inscription</Link>
+        </>
+      )}
     </nav>
   );
-}
+};
 
 export default Navbar;
