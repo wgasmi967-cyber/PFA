@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import RegisterForm from "../components/RegisterForm.jsx";
+import { registerUser } from "../services/api.js";
 import deliveryImg from "../assets/delivery.jpg";
 
 export default function Register() {
@@ -14,25 +15,13 @@ export default function Register() {
     try {
       setError("");
 
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message || "Registration failed");
-        return;
-      }
+      const res = await registerUser(formData);
 
       await login(formData.email, formData.password);
       navigate("/dashboard");
 
     } catch (err) {
-      setError("Server error. Please try again.");
+      setError(err.response?.data?.message || "Registration failed");
     }
   };
 

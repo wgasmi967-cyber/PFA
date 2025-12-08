@@ -17,6 +17,7 @@ export const register = async (req, res) => {
       return res.status(409).json({ message: "Utilisateur d�j� existant" });
     }
 
+    // Password will be hashed automatically by Utilisateur.pre('save') hook
     const utilisateur = new Utilisateur({ email, passwordHash: password });
     await utilisateur.save();
 
