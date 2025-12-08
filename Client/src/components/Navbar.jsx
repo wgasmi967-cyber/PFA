@@ -16,7 +16,7 @@ const Navbar = () => {
       <div className="flex items-center space-x-4">
         {user ? (
           <>
-            <span className="hidden sm:inline">Bonjour, {user.email}</span>
+            <span className="hidden sm:inline">Bonjour, {user.name}</span>
             <button
               onClick={logout}
               className="bg-secondary hover:bg-green-800 text-white px-4 py-2 rounded-md font-medium transition-colors"
