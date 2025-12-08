@@ -1,6 +1,6 @@
 // src/context/AuthContext.jsx
-import { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import { createContext, useContext, useState, useEffect } from "react";
+import { axiosInstance, loginUser, registerUser, logoutUser } from "../services/api.js";
 
 const AuthContext = createContext();
 
@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await axios.get('/api/auth/me', { withCredentials: true });
+        const res = await axiosInstance.get("/auth/me");
         setUser(res.data.user);
       } catch (err) {
         setUser(null);
@@ -22,18 +22,23 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, []);
 
-  const login = async (email, mdp) => {
-    const res = await axios.post('/api/auth/login', { email, mdp }, { withCredentials: true });
+  const login = async (email, password) => {
+    const res = await loginUser({ email, password });
+    setUser(res.data.user);
+  };
+
+  const register = async (email, password, name) => {
+    const res = await registerUser({ email, password, name });
     setUser(res.data.user);
   };
 
   const logout = async () => {
-    await axios.post('/api/auth/logout', {}, { withCredentials: true });
+    await logoutUser();
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

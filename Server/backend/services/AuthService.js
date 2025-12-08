@@ -11,10 +11,10 @@ class AuthService {
     return utilisateur;
   }
 
-  async verifyPassword(utilisateur, mdp) {
-    const isValid = await utilisateur.verifierPassword(mdp);
+  async verifyPassword(utilisateur, password) {
+    const isValid = await utilisateur.verifierPassword(password);
     if (!isValid) {
-      throw new Error('mdp incorrect');
+      throw new Error('password incorrect');
     }
   }
 

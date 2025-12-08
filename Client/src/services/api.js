@@ -2,24 +2,37 @@ import axios from "axios";
 
 const API_URL = "http://localhost:5000/api";
 
-// 🔐 Auth
-export const loginUser = (data) => axios.post(`${API_URL}/auth/login`, data);
+// Create axios instance with baseURL and credentials
+export const axiosInstance = axios.create({
+  baseURL: API_URL,
+  withCredentials: true,
+});
 
-// 🍽 Restaurants
+//  Auth
+export const loginUser = (data) => 
+  axiosInstance.post(`/auth/login`, data);
+
+export const registerUser = (data) => 
+  axiosInstance.post(`/auth/register`, data);
+
+export const logoutUser = () => 
+  axiosInstance.post(`/auth/logout`, {});
+
+//  Restaurants
 export const getRestaurants = () =>
-  axios.get(`${API_URL}/restaurants`);
+  axiosInstance.get(`/restaurants`);
 
-// 📋 Menu
+//  Menu
 export const getMenu = (restaurantId) =>
-  axios.get(`${API_URL}/restaurants/${restaurantId}/menu`);
+  axiosInstance.get(`/restaurants/${restaurantId}/menu`);
 
-// 🛒 Orders
+//  Orders
 export const createOrder = (order) =>
-  axios.post(`${API_URL}/orders`, order);
+  axiosInstance.post(`/orders`, order);
 
 export const getOrderStatus = (id) =>
-  axios.get(`${API_URL}/orders/${id}`);
+  axiosInstance.get(`/orders/${id}`);
 
-// 🔔 Notifications
+//  Notifications
 export const getNotifications = (userId) =>
-  axios.get(`${API_URL}/notifications/${userId}`);
+  axiosInstance.get(`/notifications/${userId}`);

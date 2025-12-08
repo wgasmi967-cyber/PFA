@@ -1,17 +1,26 @@
-// models/Utilisateur.js
+﻿// models/Utilisateur.js
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
 const utilisateurSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true },
   passwordHash: { type: String, required: true },
-  // Ajoute d'autres champs si besoin (ex: role, adresse), mais reste minimal pour l'auth
 }, { timestamps: true });
 
-// Méthode d'instance pour vérifier le mot de passe (comme dans le diagramme)
-utilisateurSchema.methods.verifierPassword = async function (mdp) {
-  return bcrypt.compare(mdp, this.passwordHash);
+// Hash password before saving
+utilisateurSchema.pre('save', async function () {
+  if (!this.isModified('passwordHash')) return;
+  const salt = await bcrypt.genSalt(10);
+  this.passwordHash = await bcrypt.hash(this.passwordHash, salt);
+});
+
+// Méthode d'instance pour vérifier le mot de passe
+utilisateurSchema.methods.verifierPassword = async function (password) {
+  return bcrypt.compare(password, this.passwordHash);
 };
+
+// Alias English name to avoid mismatch with other code
+utilisateurSchema.methods.verifyPassword = utilisateurSchema.methods.verifierPassword;
 
 const Utilisateur = mongoose.model('Utilisateur', utilisateurSchema);
 

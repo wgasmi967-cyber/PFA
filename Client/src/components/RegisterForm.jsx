@@ -5,7 +5,7 @@ export default function RegisterForm({ onSubmit }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    mdp: "",
+    password: "",
   });
 
   const handleChange = (e) => {
@@ -41,9 +41,9 @@ export default function RegisterForm({ onSubmit }) {
 
       <input
         type="password"
-        name="mdp"
+        name="password"
         placeholder="Password"
-        value={form.mdp}
+        value={form.password}
         onChange={handleChange}
         required
         className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
   const [email, setEmail] = useState("");
-  const [mdp, setMdp] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ const LoginForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login(email, mdp);
+      await login(email, password);
       navigate("/dashboard");
     } catch (err) {
       setError(err.message);
@@ -33,8 +33,8 @@ const LoginForm = () => {
 
       <input
         type="password"
-        value={mdp}
-        onChange={(e) => setMdp(e.target.value)}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
         placeholder="Mot de passe"
         required
         className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"

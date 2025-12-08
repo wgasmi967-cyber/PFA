@@ -28,7 +28,7 @@ export default function Register() {
         return;
       }
 
-      await login(formData.email, formData.mdp);
+      await login(formData.email, formData.password);
       navigate("/dashboard");
 
     } catch (err) {

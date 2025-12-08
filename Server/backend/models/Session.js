@@ -1,4 +1,4 @@
-import mongoose  from 'mongoose';
+import mongoose from 'mongoose';
 
 const sessionSchema = new mongoose.Schema({
     utilisateurId: {
@@ -6,10 +6,15 @@ const sessionSchema = new mongoose.Schema({
         ref: 'Utilisateur',
         required: true
     },
+    token: {
+        type: String,
+        required: true
+    },
     createdAt: {
         type: Date,
-        default: Date.now
+        default: Date.now,
+        expires: 604800
     }
 });
 
-module.exports = mongoose.model('Session', sessionSchema);
+export default mongoose.model('Session', sessionSchema);
