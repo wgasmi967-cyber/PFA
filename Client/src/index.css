@@ -1,0 +1,6 @@
+/* src/index.css */
+body {
+  @apply bg-background text-gray-800 font-sans;
+}
+
+/* Custom scrollbars, overrides, etc. can go here */

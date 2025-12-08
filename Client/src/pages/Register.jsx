@@ -7,14 +7,12 @@ import RegisterForm from "../components/RegisterForm.jsx";
 export default function Register() {
   const navigate = useNavigate();
   const { login } = useAuth();
-
   const [error, setError] = useState("");
 
   const handleSignUp = async (formData) => {
     try {
       setError("");
 
-      // Send registration request
       const res = await fetch("/api/auth/register", {
         method: "POST",
         credentials: "include",
@@ -29,9 +27,7 @@ export default function Register() {
         return;
       }
 
-      // Auto login after successful signup
       await login(formData.email, formData.mdp);
-
       navigate("/dashboard");
 
     } catch (err) {
@@ -40,42 +36,16 @@ export default function Register() {
   };
 
   return (
-    <div style={styles.wrapper}>
-      <h1 style={styles.title}>Create Your Account</h1>
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg">
+      <h1 className="text-2xl font-bold text-center mb-5">Create Your Account</h1>
 
-      {error && <p style={styles.error}>{error}</p>}
+      {error && <p className="text-red-500 text-center mb-3">{error}</p>}
 
       <RegisterForm onSubmit={handleSignUp} />
 
-      <p style={styles.link}>
-        Already have an account? <a href="/login">Log in</a>
+      <p className="text-center mt-4">
+        Already have an account? <a className="text-primary hover:underline" href="/login">Log in</a>
       </p>
     </div>
   );
 }
-
-const styles = {
-  wrapper: {
-    maxWidth: "400px",
-    margin: "40px auto",
-    padding: "20px",
-    background: "#fff",
-    borderRadius: "8px",
-    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-  },
-  title: {
-    marginBottom: "20px",
-    textAlign: "center",
-    fontSize: "24px",
-    fontWeight: "bold",
-  },
-  error: {
-    color: "red",
-    marginBottom: "10px",
-    textAlign: "center",
-  },
-  link: {
-    marginTop: "15px",
-    textAlign: "center",
-  },
-};

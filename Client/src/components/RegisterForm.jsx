@@ -18,7 +18,7 @@ export default function RegisterForm({ onSubmit }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <input
         type="text"
         name="name"
@@ -26,7 +26,7 @@ export default function RegisterForm({ onSubmit }) {
         value={form.name}
         onChange={handleChange}
         required
-        style={styles.input}
+        className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
       />
 
       <input
@@ -36,7 +36,7 @@ export default function RegisterForm({ onSubmit }) {
         value={form.email}
         onChange={handleChange}
         required
-        style={styles.input}
+        className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
       />
 
       <input
@@ -46,35 +46,15 @@ export default function RegisterForm({ onSubmit }) {
         value={form.mdp}
         onChange={handleChange}
         required
-        style={styles.input}
+        className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
       />
 
-      <button type="submit" style={styles.button}>
+      <button
+        type="submit"
+        className="p-3 bg-primary hover:bg-orange-600 text-white rounded-md text-base font-semibold transition-colors"
+      >
         Sign Up
       </button>
     </form>
   );
 }
-
-const styles = {
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-  },
-  input: {
-    padding: "10px",
-    borderRadius: "5px",
-    border: "1px solid #ddd",
-    fontSize: "15px",
-  },
-  button: {
-    padding: "10px",
-    background: "#007bff",
-    color: "#fff",
-    border: "none",
-    borderRadius: "5px",
-    cursor: "pointer",
-    fontSize: "16px",
-  },
-};

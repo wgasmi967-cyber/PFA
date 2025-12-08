@@ -21,14 +21,14 @@ const LoginForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <input
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Email"
         required
-        style={styles.input}
+        className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
       />
 
       <input
@@ -37,43 +37,19 @@ const LoginForm = () => {
         onChange={(e) => setMdp(e.target.value)}
         placeholder="Mot de passe"
         required
-        style={styles.input}
+        className="p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
       />
 
-      {error && <p style={styles.error}>{error}</p>}
+      {error && <p className="text-red-500 text-center">{error}</p>}
 
-      <button type="submit" style={styles.button}>
+      <button
+        type="submit"
+        className="p-3 bg-primary hover:bg-orange-600 text-white rounded-md text-base font-semibold transition-colors"
+      >
         Se connecter
       </button>
     </form>
   );
-};
-
-const styles = {
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-  },
-  input: {
-    padding: "10px",
-    borderRadius: "5px",
-    border: "1px solid #ddd",
-    fontSize: "15px",
-  },
-  button: {
-    padding: "10px",
-    background: "#007bff",
-    color: "white",
-    border: "none",
-    borderRadius: "5px",
-    cursor: "pointer",
-    fontSize: "16px",
-  },
-  error: {
-    color: "red",
-    textAlign: "center",
-  },
 };
 
 export default LoginForm;
